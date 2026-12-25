@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "summary": {
+    "draws": 100,
+    "classes": 2,
+    "total_variation": 0.010000000000000009,
+    "impossible_classes": 0
+  },
+  "details": {
+    "distribution": [
+      {
+        "class": "common",
+        "expected_fraction": 0.5,
+        "observed_fraction": 0.51,
+        "expected_draws": 50.0,
+        "observed_draws": 51,
+        "standardized_residual": 0.2
+      },
+      {
+        "class": "rare",
+        "expected_fraction": 0.5,
+        "observed_fraction": 0.49,
+        "expected_draws": 50.0,
+        "observed_draws": 49,
+        "standardized_residual": -0.2
+      }
+    ],
+    "impossible": [],
+    "simulation": {
+      "common": 480,
+      "rare": 520
+    },
+    "simulation_draws": 1000
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "classes": {
+    "rare": {
+      "count": 10,
+      "weight": 9
+    },
+    "common": {
+      "count": 90,
+      "weight": 1
+    }
+  },
+  "observed": {
+    "rare": 49,
+    "common": 51
+  },
+  "max_tv": 0.1,
+  "simulate_draws": 1000,
+  "seed": 42
+}
