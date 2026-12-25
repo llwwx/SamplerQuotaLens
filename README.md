@@ -1,31 +1,52 @@
-# SamplerQuotaLens
+<div align="center">
+
+<img src="assets/banner.svg" alt="SamplerQuotaLens · Diagnose unintended training sampling imbalance from observed class draws." width="100%">
 
 **Diagnose unintended training sampling imbalance from observed class draws.**
 
-![Actual fixture results](assets/demo.svg)
+<img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
 
-[中文说明](README.zh-CN.md) · [Input examples](examples/) · [Tests](tests/) · [License](LICENSE)
+**English** · [简体中文](README.zh-CN.md) · [Actions](https://github.com/llwwx/SamplerQuotaLens/actions/workflows/ci.yml)
 
-## Why
+[Quick start](#quick-start) · [Integration](#integration) · [Input and output](#input-and-output) · [CLI reference](#cli-reference) · [Development](#development)
 
-Compute expected class mass under per-item weights, compare observed class draw frequencies with total variation and per-class standardized residuals. Optional seeded reference simulation for an exact categorical sampler.
+</div>
+
+## Why SamplerQuotaLens?
+
+- Rare examples receive the wrong weight.
+- Class counts distort sampling mass.
+- A draw histogram drifts from expectation.
+
+<img src="assets/concept.svg" alt="Compare clean and flagged examples · total_variation" width="100%">
 
 ## Quick start
 
-Python 3.11+, no runtime dependencies, GPU, API keys, or network calls.
+Run the script directly from the checkout with **Python 3.11+**. The runtime uses only the standard library.
 
 ```bash
+python samplerquotalens.py examples/clean.json
 python -m pip install .
-samplerquotalens examples/clean.json
-samplerquotalens examples/flagged.json --json
+samplerquotalens examples/clean.json --json
 ```
 
-Or run without installing: `python samplerquotalens.py examples/clean.json`.
+The next command intentionally exits with code 1. Inspect the report to see why the example needs review.
 
-## Input contract
+```bash
+samplerquotalens examples/flagged.json
+```
 
-classes: name -> {count positive integer,weight per item >=0}; observed: map name to nonnegative integer draws; max_tv in [0,1]; optional simulate_draws<=100000 and seed. See [clean](examples/clean.json) and [flagged](examples/flagged.json).
-The analysis API returns a JSON-serializable report with `schema_version`, `ok`, `summary`, and `details`.
+<img src="assets/demo.svg" alt="SamplerQuotaLens terminal output for both fixtures, exit codes 0 and 1" width="100%">
+
+## How it works
+
+Compute expected class mass under per-item weights, compare observed class draw frequencies with total variation and per-class standardized residuals. Optional seeded reference simulation for an exact categorical sampler.
+
+## Integration
+
+### A single change that triggers review
+
+Modify the passing example in memory. The original file stays intact.
 
 ```python
 import json
@@ -33,50 +54,96 @@ from pathlib import Path
 from samplerquotalens import analyze
 
 path = Path("examples/clean.json")
-result = analyze(json.loads(path.read_text(encoding="utf-8")), path.parent)
-print(result["summary"])
+payload = json.loads(path.read_text(encoding="utf-8"))
+assert analyze(payload, path.parent)["ok"]
+payload["observed"]["rare"] = 1
+report = analyze(payload, path.parent)
+assert not report["ok"]
+print(report["summary"])
 ```
 
-## Real outputs (synthetic inputs)
+Expected summary
 
-### Clean fixture
-
-```text
-draws: 100
-classes: 2
-total_variation: 0.010000000000000009
-impossible_classes: 0
-exit: 0
-```
-### Flagged fixture
-
-```text
-draws: 100
-classes: 2
-total_variation: 0.44999999999999996
-impossible_classes: 0
-exit: 1
+```json
+{
+  "draws": 52,
+  "classes": 2,
+  "total_variation": 0.4807692307692307,
+  "impossible_classes": 0
+}
 ```
 
+### CI check
 
-Exit codes: **0** means policy passed, **1** means valid input flagged a policy failure, **2** means invalid input.
-Use `--json` for automation; reports are also committed in `examples/`.
-
-## Limits
-
-Assumes sampling with replacement and constant weights. Residuals descriptive, not independent hypothesis tests. Simulation is reference, not proof of actual sampler behavior.
-
-## Development
+After installation, use a passing fixture for the job and save the JSON for inspection. Replace the path with your input to enforce the same check.
 
 ```bash
-python -m unittest discover -s tests -v
-python -m pip install build
-python -m build
+samplerquotalens examples/clean.json --json > report.json
 ```
 
-The workflow tests Linux, Windows, and macOS after installing a built wheel. See [CONTRIBUTING](CONTRIBUTING.md).
-No remote services or physical devices are required. Licensed 0BSD.
+## Input and output
+
+classes: name -> {count positive integer,weight per item >=0}; observed: map name to nonnegative integer draws; max_tv in [0,1]; optional simulate_draws<=100000 and seed.
+
+The table describes [clean.json](examples/clean.json) and [flagged.json](examples/flagged.json). Counts in parentheses give collection sizes. A dash marks an omitted field.
+
+| Input field | clean | flagged |
+| --- | --- | --- |
+| `classes` | object (2) | object (2) |
+| `observed` | object (2) | object (2) |
+| `max_tv` | `0.1` | `0.1` |
+| `simulate_draws` | `1000` | `1000` |
+| `seed` | `42` | `42` |
+
+The report contains `schema_version`, a boolean `ok`, measures in `summary` and supporting evidence in `details`.
+
+| Summary field | clean | flagged |
+| --- | --- | --- |
+| `draws` | `100` | `100` |
+| `classes` | `2` | `2` |
+| `total_variation` | `0.010000000000000009` | `0.44999999999999996` |
+| `impossible_classes` | `0` | `0` |
+
+[clean.report.json](examples/clean.report.json) · [flagged.report.json](examples/flagged.report.json)
+
+## CLI reference
+
+```text
+samplerquotalens [-h] [--version] [--json] input
+```
+
+Use `--json` for structured output, `--version` for the installed version and `-h` for help.
+
+| Exit | Meaning |
+| ---: | --- |
+| 0 | The input passed the configured check. |
+| 1 | A valid input needs review. Inspect `details`. |
+| 2 | Usage or input error. Read stderr before retrying. |
+
+## Scope and limits
+
+Assumes sampling with replacement and constant weights. Residuals descriptive, not independent hypothesis tests. Simulation is reference, not proof of actual sampler behavior.
 
 ## Related API
 
 [PyTorch WeightedRandomSampler](https://docs.pytorch.org/docs/stable/data.html). A sampler executes draws; this package checks exported empirical class draws against per-sample weight mass.
+
+## Development
+
+The [workflow](.github/workflows/ci.yml) checks Python 3.11 and 3.12 on Linux, Windows and macOS. In a fresh environment, run these commands from the repository root in Bash.
+
+```bash
+python -m pip install build "ruff==0.17.8"
+ruff check .
+ruff format --check .
+python -m build
+python -m pip install dist/*.whl
+python -m unittest discover -s tests -v
+python tools/check_release.py
+```
+
+[Tests](tests/) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
+
+## License
+
+[Zero-Clause BSD (0BSD)](LICENSE)
