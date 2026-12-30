@@ -1,27 +1,74 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="280" viewBox="0 0 960 280" role="img" xml:lang="zh-CN">
-<title>SamplerQuotaLens · 带放回采样的理论类别概率、实测偏差及参考模拟</title>
-<rect x="0" y="0" width="960" height="280" fill="#0a1426" rx="20" stroke="none"/>
-<defs><pattern id="mesh" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#304565"/></pattern></defs>
-<rect x="528" y="0" width="432" height="280" fill="url(#mesh)" rx="16" stroke="none"/>
-<rect x="38" y="45" width="6" height="6" fill="#ff9cae" rx="2" stroke="none"/>
-<rect x="47" y="39" width="6" height="12" fill="#ff9cae" rx="2" stroke="none"/>
-<rect x="56" y="33" width="6" height="18" fill="#ff9cae" rx="2" stroke="none"/>
-<text x="80" y="50" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="15" font-weight="650" fill="#ff9cae" text-anchor="start">深度学习训练诊断</text>
-<text x="36" y="116" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="49" font-weight="700" fill="#eff6ff" text-anchor="start">SamplerQuotaLens</text>
-<text x="40" y="157" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="18" font-weight="400" fill="#b7c8df" text-anchor="start">带放回采样的理论类别概率、实测偏差及参考模拟</text>
-<rect x="40" y="220" width="136" height="31" fill="#162a42" rx="15" stroke="#304363"/>
-<text x="108.0" y="241" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="14" font-weight="500" fill="#eff6ff" text-anchor="middle">Python 3.11+</text>
-<rect x="188" y="220" width="107" height="31" fill="#162a42" rx="15" stroke="#304363"/>
-<text x="241.5" y="241" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="14" font-weight="500" fill="#eff6ff" text-anchor="middle">本地命令行</text>
-<rect x="307" y="220" width="65" height="31" fill="#162a42" rx="15" stroke="#304363"/>
-<text x="339.5" y="241" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="14" font-weight="500" fill="#eff6ff" text-anchor="middle">JSON</text>
-<rect x="580" y="31" width="346" height="218" fill="#132239" rx="14" stroke="#304363"/>
-<circle cx="606" cy="60" r="5" fill="#ff9cae"/>
-<text x="622" y="65" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="600" fill="#b7c8df" text-anchor="start">示例对照</text>
-<rect x="600" y="82" width="305" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="602" y="115" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="19" font-weight="600" fill="#eff6ff" text-anchor="start">total_variation</text>
-<text x="603" y="163" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="600" fill="#6de6c4" text-anchor="start">通过</text>
-<text x="903" y="163" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="17.3" font-weight="650" fill="#eff6ff" text-anchor="end">0.01</text>
-<text x="603" y="213" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="600" fill="#ffbd7d" text-anchor="start">需复核</text>
-<text x="903" y="213" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18.3" font-weight="650" fill="#eff6ff" text-anchor="end">0.45</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="350" viewBox="0 0 1200 350" role="img" aria-labelledby="title desc">
+<title id="title">SamplerQuotaLens</title>
+<desc id="desc">抽了八次，只见到五个样本</desc>
+<rect x="0.00" y="0.00" width="1200.00" height="350.00" rx="0" fill="#f6eee8" stroke="none" stroke-width="1" />
+<g transform="translate(243 176) rotate(-11) scale(1)">
+<rect x="-214.00" y="-125.00" width="428.00" height="250.00" rx="41" fill="#3a1e36" stroke="none" stroke-width="1" />
+<circle cx="-150.00" cy="-56.00" r="46.00" fill="#f6eee8" stroke="none" stroke-width="1" />
+<g transform="translate(-150 -56) rotate(0) scale(1.1333333333333333)">
+<rect x="-26.00" y="-26.00" width="52.00" height="52.00" rx="6" fill="#23685f" stroke="none" stroke-width="1" />
+<rect x="-9.00" y="-9.00" width="18.00" height="18.00" rx="2" fill="#f6eee8" stroke="none" stroke-width="1" />
+</g>
+<circle cx="-50.00" cy="-56.00" r="46.00" fill="#f6eee8" stroke="none" stroke-width="1" />
+<g transform="translate(-50 -56) rotate(0) scale(1.1333333333333333)">
+<circle cx="0.00" cy="0.00" r="29.00" fill="#23685f" stroke="none" stroke-width="1" />
+<circle cx="0.00" cy="0.00" r="12.00" fill="#f6eee8" stroke="none" stroke-width="1" />
+</g>
+<circle cx="50.00" cy="-56.00" r="46.00" fill="#f6eee8" stroke="none" stroke-width="1" />
+<g transform="translate(50 -56) rotate(0) scale(1.1333333333333333)">
+<path d="M0 -33 L31 24 H-31 Z" fill="#23685f" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M0 -10 L10 10 H-10 Z" fill="#f6eee8" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<circle cx="150.00" cy="-56.00" r="46.00" fill="#f6eee8" stroke="none" stroke-width="1" />
+<g transform="translate(150 -56) rotate(0) scale(1.1333333333333333)">
+<path d="M-31 0 L0 -31 L31 0 L0 31Z" fill="#23685f" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="0.00" cy="0.00" r="9.00" fill="#f6eee8" stroke="none" stroke-width="1" />
+</g>
+<circle cx="-150.00" cy="56.00" r="46.00" fill="#f6eee8" stroke="none" stroke-width="1" />
+<g transform="translate(-150 56) rotate(0) scale(1.1333333333333333)">
+<circle cx="16.00" cy="0.00" r="14.00" fill="#a6234b" stroke="none" stroke-width="1" />
+<circle cx="8.00" cy="13.86" r="14.00" fill="#a6234b" stroke="none" stroke-width="1" />
+<circle cx="-8.00" cy="13.86" r="14.00" fill="#a6234b" stroke="none" stroke-width="1" />
+<circle cx="-16.00" cy="0.00" r="14.00" fill="#a6234b" stroke="none" stroke-width="1" />
+<circle cx="-8.00" cy="-13.86" r="14.00" fill="#a6234b" stroke="none" stroke-width="1" />
+<circle cx="8.00" cy="-13.86" r="14.00" fill="#a6234b" stroke="none" stroke-width="1" />
+<circle cx="0.00" cy="0.00" r="9.00" fill="#f6eee8" stroke="none" stroke-width="1" />
+</g>
+<circle cx="-50.00" cy="56.00" r="46.00" fill="#f6eee8" stroke="none" stroke-width="1" />
+<g transform="translate(-50 56) rotate(0) scale(1.1333333333333333)">
+<circle cx="16.00" cy="0.00" r="14.00" fill="#a6234b" stroke="none" stroke-width="1" />
+<circle cx="8.00" cy="13.86" r="14.00" fill="#a6234b" stroke="none" stroke-width="1" />
+<circle cx="-8.00" cy="13.86" r="14.00" fill="#a6234b" stroke="none" stroke-width="1" />
+<circle cx="-16.00" cy="0.00" r="14.00" fill="#a6234b" stroke="none" stroke-width="1" />
+<circle cx="-8.00" cy="-13.86" r="14.00" fill="#a6234b" stroke="none" stroke-width="1" />
+<circle cx="8.00" cy="-13.86" r="14.00" fill="#a6234b" stroke="none" stroke-width="1" />
+<circle cx="0.00" cy="0.00" r="9.00" fill="#f6eee8" stroke="none" stroke-width="1" />
+</g>
+<circle cx="50.00" cy="56.00" r="46.00" fill="#f6eee8" stroke="none" stroke-width="1" />
+<g transform="translate(50 56) rotate(0) scale(1.1333333333333333)">
+<circle cx="16.00" cy="0.00" r="14.00" fill="#a6234b" stroke="none" stroke-width="1" />
+<circle cx="8.00" cy="13.86" r="14.00" fill="#a6234b" stroke="none" stroke-width="1" />
+<circle cx="-8.00" cy="13.86" r="14.00" fill="#a6234b" stroke="none" stroke-width="1" />
+<circle cx="-16.00" cy="0.00" r="14.00" fill="#a6234b" stroke="none" stroke-width="1" />
+<circle cx="-8.00" cy="-13.86" r="14.00" fill="#a6234b" stroke="none" stroke-width="1" />
+<circle cx="8.00" cy="-13.86" r="14.00" fill="#a6234b" stroke="none" stroke-width="1" />
+<circle cx="0.00" cy="0.00" r="9.00" fill="#f6eee8" stroke="none" stroke-width="1" />
+</g>
+<circle cx="150.00" cy="56.00" r="46.00" fill="#f6eee8" stroke="none" stroke-width="1" />
+<g transform="translate(150 56) rotate(0) scale(1.1333333333333333)">
+<circle cx="16.00" cy="0.00" r="14.00" fill="#a6234b" stroke="none" stroke-width="1" />
+<circle cx="8.00" cy="13.86" r="14.00" fill="#a6234b" stroke="none" stroke-width="1" />
+<circle cx="-8.00" cy="13.86" r="14.00" fill="#a6234b" stroke="none" stroke-width="1" />
+<circle cx="-16.00" cy="0.00" r="14.00" fill="#a6234b" stroke="none" stroke-width="1" />
+<circle cx="-8.00" cy="-13.86" r="14.00" fill="#a6234b" stroke="none" stroke-width="1" />
+<circle cx="8.00" cy="-13.86" r="14.00" fill="#a6234b" stroke="none" stroke-width="1" />
+<circle cx="0.00" cy="0.00" r="9.00" fill="#f6eee8" stroke="none" stroke-width="1" />
+</g>
+</g>
+<text x="514.0" y="66.0" fill="#a6234b" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="16.00" font-weight="600" text-anchor="start" letter-spacing="1.7" xml:space="preserve" >加权采样  /  覆盖率</text>
+<text x="510.0" y="168.0" fill="#3a1e36" font-family="Georgia, 'Times New Roman', 'Songti SC', SimSun, 'Noto Serif CJK SC', serif" font-size="65.69" font-weight="700" text-anchor="start" letter-spacing="-2" xml:space="preserve" >SamplerQuotaLens</text>
+<text x="510.0" y="227.0" fill="#3a1e36" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="37.00" font-weight="520" text-anchor="start" letter-spacing="-0.6" xml:space="preserve" >抽了八次，只见到五个样本</text>
+<text x="515.0" y="303.0" fill="#23685f" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="24.00" font-weight="650" text-anchor="start" letter-spacing="0" xml:space="preserve" >TV  0.0</text>
+<path d="M680.00 293.00 L746.00 293.00" fill="none" stroke="#cfc2c3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="785.0" y="303.0" fill="#a6234b" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="24.00" font-weight="620" text-anchor="start" letter-spacing="0" xml:space="preserve" >3 次重复</text>
 </svg>

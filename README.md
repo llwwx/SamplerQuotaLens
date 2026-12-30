@@ -1,20 +1,20 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="SamplerQuotaLens · Diagnose unintended training sampling imbalance from observed class draws." width="100%">
-
-**See how many distinct training items sit behind a balanced class histogram.**
-
-<img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
-
 **English** · [简体中文](README.zh-CN.md) · [Actions](https://github.com/llwwx/SamplerQuotaLens/actions/workflows/ci.yml)
+
+<img src="assets/banner.svg" alt="SamplerQuotaLens · Eight draws, five distinct items" width="100%">
+
+**Compare class frequencies with a weighted sampling plan and count repeated draws hiding inside a balanced batch.**
 
 [Quick start](#quick-start) · [Integration](#integration) · [Input and output](#input-and-output) · [CLI reference](#cli-reference) · [Development](#development)
 
 </div>
 
-**One-minute check** · Python 3.11+ · Run from the checkout · Standard library only
+## One-minute demo
 
 Each class accounts for four draws. The rare class keeps repeating the same item. The sampler passes its class-mass check, yet only five different items appear in eight draws.
+
+From the checkout with Python 3.11 or later
 
 ```bash
 python samplerquotalens.py examples/repeats.json --json
@@ -22,11 +22,20 @@ python samplerquotalens.py examples/repeats.json --json
 
 [Input](examples/repeats.json) → [Full report](examples/repeats.report.json) · `PASS` · exit `0`.
 
+<img src="assets/concept.svg" alt="Both classes receive four draws. The rare class contributes only one distinct item, so three of its draws repeat." width="100%">
+
+> Review unique_items as well as total_variation. A perfect class split can still expose the model to the same rare item repeatedly.
+
+<details>
+<summary>Inspect the JSON example</summary>
+
 Reported `summary`
 
 ```json
 {"draws":8,"classes":2,"total_variation":0.0,"impossible_classes":0,"unique_items":5,"repeat_draws":3}
 ```
+
+</details>
 
 ## Reading distinct-item coverage
 
@@ -40,7 +49,11 @@ For class probability `p`, inventory size `N` and total draws `D`, the expected 
 - Class counts distort sampling mass.
 - A draw histogram drifts from expectation.
 
-<img src="assets/concept.svg" alt="Compare clean and flagged examples · total_variation" width="100%">
+## How it works
+
+Multiply the item count by the per-item weight for each class. Compare the resulting distribution with the observed draw frequencies using total variation (TV). Standardized residuals locate class-level deviations. The optional simulation draws from this distribution with a fixed seed.
+
+The `max_tv` limit is inclusive. For example, expected counts in a `3:2` ratio and observed draws in a `4:1` ratio give TV `1/5`. A limit of `0.2` passes, while `0.19999999999999998` triggers review. The calculation uses fractions based on the decimal form of each parsed weight and converts TV to a float once for reporting and comparison. Drawing from a zero-weight class always triggers review.
 
 ## Quick start
 
@@ -58,13 +71,7 @@ The next command intentionally exits with code 1. Inspect the report to see why 
 samplerquotalens examples/flagged.json
 ```
 
-<img src="assets/demo.svg" alt="SamplerQuotaLens terminal output for both fixtures, exit codes 0 and 1" width="100%">
-
-## How it works
-
-Multiply the item count by the per-item weight for each class. Compare the resulting distribution with the observed draw frequencies using total variation (TV). Standardized residuals locate class-level deviations. The optional simulation draws from this distribution with a fixed seed.
-
-The `max_tv` limit is inclusive. For example, expected counts in a `3:2` ratio and observed draws in a `4:1` ratio give TV `1/5`. A limit of `0.2` passes, while `0.19999999999999998` triggers review. The calculation uses fractions based on the decimal form of each parsed weight and converts TV to a float once for reporting and comparison. Drawing from a zero-weight class always triggers review.
+<img src="assets/demo.svg" alt="SamplerQuotaLens terminal runs, clean.json exits 0 and flagged.json exits 1" width="100%">
 
 ## Integration
 
@@ -153,6 +160,8 @@ Assumes sampling with replacement and constant weights. Residuals descriptive, n
 [PyTorch WeightedRandomSampler](https://docs.pytorch.org/docs/stable/data.html). A sampler executes draws; this package checks exported empirical class draws against per-sample weight mass.
 
 ## Development
+
+<img src="assets/badges.svg" alt="Python 3.11+, standard library, v0.1.0, 0BSD" width="490">
 
 The [workflow](.github/workflows/ci.yml) checks Python 3.11 and 3.12 on Linux, Windows and macOS. In a fresh environment, run these commands from the repository root in Bash.
 

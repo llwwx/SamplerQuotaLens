@@ -1,20 +1,20 @@
 <div align="center">
 
-<img src="assets/banner.zh-CN.svg" alt="SamplerQuotaLens · 带放回采样的理论类别概率、实测偏差及参考模拟" width="100%">
-
-**在类别直方图之外，检查实际覆盖了多少个不同训练样本。**
-
-<img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
-
 [English](README.md) · **简体中文** · [持续集成](https://github.com/llwwx/SamplerQuotaLens/actions/workflows/ci.yml)
+
+<img src="assets/banner.zh-CN.svg" alt="SamplerQuotaLens · 抽了八次，只见到五个样本" width="100%">
+
+**核对加权采样的类别比例，结合去重计数找出均衡批次里重复抽到的样本。**
 
 [快速开始](#快速开始) · [集成示例](#集成示例) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [开发验证](#开发验证)
 
 </div>
 
-**一分钟试跑** · Python 3.11+ · 在仓库根目录运行 · 只需标准库
+## 一分钟试跑
 
 两类都抽中 4 次，但稀有类始终重复同一个样本。类别比例通过检查，8 次抽样实际只覆盖 5 个不同样本。
+
+在仓库根目录用 Python 3.11 或更高版本运行
 
 ```bash
 python samplerquotalens.py examples/repeats.json --json
@@ -22,11 +22,20 @@ python samplerquotalens.py examples/repeats.json --json
 
 [输入](examples/repeats.json) → [完整报告](examples/repeats.report.json)，`PASS`，退出码 `0`。
 
+<img src="assets/concept.zh-CN.svg" alt="两个类别各抽取四次，稀有类却只出现一个不同的样本，另外三次都是重复抽取。" width="100%">
+
+> 同时查看 unique_items 和 total_variation。类别占比完全符合预期，模型仍可能反复看到同一个稀有样本。
+
+<details>
+<summary>查看 JSON 示例</summary>
+
 报告中的 `summary`
 
 ```json
 {"draws":8,"classes":2,"total_variation":0.0,"impossible_classes":0,"unique_items":5,"repeat_draws":3}
 ```
+
+</details>
 
 ## 如何解读样本覆盖率
 
@@ -40,7 +49,11 @@ python samplerquotalens.py examples/repeats.json --json
 - 类别规模改变采样概率。
 - 实际抽样频率偏离理论值。
 
-<img src="assets/concept.zh-CN.svg" alt="通过与复核样例的字段对照 · total_variation" width="100%">
+## 工作原理
+
+将每类的样本数乘以单样本权重，再归一化得到理论概率。用总变差衡量整体偏差，用标准化残差定位各类偏差。还可按同一概率分布运行带种子的参考模拟。
+
+总变差（TV）等于 `max_tv` 时允许通过。例如，理论比例为 `3:2`、实测抽中次数比例为 `4:1` 时，总变差恰好是 `1/5`。阈值设为 `0.2` 时通过，设为 `0.19999999999999998` 时触发复核。程序根据解析后权重的十进制表示构造分数，仅在报告和比较时将总变差转为浮点数。只要有零权重类别被抽中，就必须复核。
 
 ## 快速开始
 
@@ -58,13 +71,7 @@ samplerquotalens examples/clean.json --json
 samplerquotalens examples/flagged.json
 ```
 
-<img src="assets/demo.zh-CN.svg" alt="SamplerQuotaLens 两组示例的终端输出及退出码 0 和 1" width="100%">
-
-## 工作原理
-
-将每类的样本数乘以单样本权重，再归一化得到理论概率。用总变差衡量整体偏差，用标准化残差定位各类偏差。还可按同一概率分布运行带种子的参考模拟。
-
-总变差（TV）等于 `max_tv` 时允许通过。例如，理论比例为 `3:2`、实测抽中次数比例为 `4:1` 时，总变差恰好是 `1/5`。阈值设为 `0.2` 时通过，设为 `0.19999999999999998` 时触发复核。程序根据解析后权重的十进制表示构造分数，仅在报告和比较时将总变差转为浮点数。只要有零权重类别被抽中，就必须复核。
+<img src="assets/demo.zh-CN.svg" alt="SamplerQuotaLens 终端实录，clean.json 退出码 0，flagged.json 退出码 1" width="100%">
 
 ## 集成示例
 
@@ -153,6 +160,8 @@ samplerquotalens [-h] [--version] [--json] input
 [PyTorch WeightedRandomSampler](https://docs.pytorch.org/docs/stable/data.html) 按样本权重执行抽样。SamplerQuotaLens 使用导出的各类别抽中次数，核对实际频率与单样本权重推导出的类别概率。
 
 ## 开发验证
+
+<img src="assets/badges.zh-CN.svg" alt="Python 3.11+，仅用标准库，版本 0.1.0，0BSD" width="490">
 
 仓库的[工作流](.github/workflows/ci.yml)覆盖 Linux、Windows、macOS 和 Python 3.11、3.12。可在干净的环境中从仓库根目录用 Bash 复核。
 
