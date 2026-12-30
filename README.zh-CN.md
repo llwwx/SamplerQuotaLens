@@ -62,7 +62,7 @@ samplerquotalens examples/flagged.json
 
 ## 工作原理
 
-classes 声明正整数 count 与非负单样本 weight。用数量乘权重后归一化，比较 observed 的频率与理论概率，按 max_tv 判定。可指定 simulate_draws 和 seed。
+将每类的样本数乘以单样本权重，再归一化得到理论概率。用总变差衡量整体偏差，用标准化残差定位各类偏差。还可按同一概率分布运行带种子的参考模拟。
 
 ## 集成示例
 
@@ -105,7 +105,7 @@ samplerquotalens examples/clean.json --json > report.json
 
 ## 输入与输出
 
-输入为 UTF-8 JSON 对象。各字段的约束见上方工作原理。
+`classes` 按类名提供正整数 `count` 和非负的单样本 `weight`。`observed` 记录非负整数抽中次数，`max_tv` 在 [0, 1] 内。可用 `simulate_draws` 指定最多 100,000 次参考抽样，用 `seed` 固定随机种子。
 
 下表列出 [clean.json](examples/clean.json) 和 [flagged.json](examples/flagged.json) 的字段。括号内为集合大小，横线表示该样例未提供此字段。
 
@@ -144,7 +144,11 @@ samplerquotalens [-h] [--version] [--json] input
 
 ## 适用范围与限制
 
-仅适用于固定权重、有放回采样。
+模型假设固定权重、有放回抽样。标准化残差只描述偏差，各类别不能视为独立的假设检验。参考模拟也无法证明实际采样器如何工作。
+
+## 相关接口
+
+[PyTorch WeightedRandomSampler](https://docs.pytorch.org/docs/stable/data.html) 按样本权重执行抽样。SamplerQuotaLens 使用导出的各类别抽中次数，核对实际频率与单样本权重推导出的类别概率。
 
 ## 开发验证
 
