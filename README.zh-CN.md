@@ -2,7 +2,7 @@
 
 <img src="assets/banner.zh-CN.svg" alt="SamplerQuotaLens · 带放回采样的理论类别概率、实测偏差及参考模拟" width="100%">
 
-**带放回采样的理论类别概率、实测偏差及参考模拟**
+**在类别直方图之外，检查实际覆盖了多少个不同训练样本。**
 
 <img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
 
@@ -11,6 +11,28 @@
 [快速开始](#快速开始) · [集成示例](#集成示例) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [开发验证](#开发验证)
 
 </div>
+
+**一分钟试跑** · Python 3.11+ · 在仓库根目录运行 · 只需标准库
+
+两类都抽中 4 次，但稀有类始终重复同一个样本。类别比例通过检查，8 次抽样实际只覆盖 5 个不同样本。
+
+```bash
+python samplerquotalens.py examples/repeats.json --json
+```
+
+[输入](examples/repeats.json) → [完整报告](examples/repeats.report.json)，`PASS`，退出码 `0`。
+
+报告中的 `summary`
+
+```json
+{"draws":8,"classes":2,"total_variation":0.0,"impossible_classes":0,"unique_items":5,"repeat_draws":3}
+```
+
+## 如何解读样本覆盖率
+
+用 `unique_items` 填写各个已抽中类别内不同样本 ID 的数量。没有被抽中的类别可以省略。计数不能超过该类库存或实际抽样次数。`repeat_draws` 统计每个样本首次出现之后的重复次数。`coverage_fraction` 是实际覆盖的样本数除以类别库存。
+
+若类别概率为 `p`，库存为 `N`，全局抽样次数为 `D`，则不同样本数的期望为 `N × (1 − (1 − p/N)^D)`。公式假设类内等权、独立且有放回。覆盖情况用于解释，判定仍按总变差和不可能的抽样执行。
 
 ## 为什么用 SamplerQuotaLens
 

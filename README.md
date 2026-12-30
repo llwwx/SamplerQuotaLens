@@ -2,7 +2,7 @@
 
 <img src="assets/banner.svg" alt="SamplerQuotaLens · Diagnose unintended training sampling imbalance from observed class draws." width="100%">
 
-**Diagnose unintended training sampling imbalance from observed class draws.**
+**See how many distinct training items sit behind a balanced class histogram.**
 
 <img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
 
@@ -11,6 +11,28 @@
 [Quick start](#quick-start) · [Integration](#integration) · [Input and output](#input-and-output) · [CLI reference](#cli-reference) · [Development](#development)
 
 </div>
+
+**One-minute check** · Python 3.11+ · Run from the checkout · Standard library only
+
+Each class accounts for four draws. The rare class keeps repeating the same item. The sampler passes its class-mass check, yet only five different items appear in eight draws.
+
+```bash
+python samplerquotalens.py examples/repeats.json --json
+```
+
+[Input](examples/repeats.json) → [Full report](examples/repeats.report.json) · `PASS` · exit `0`.
+
+Reported `summary`
+
+```json
+{"draws":8,"classes":2,"total_variation":0.0,"impossible_classes":0,"unique_items":5,"repeat_draws":3}
+```
+
+## Reading distinct-item coverage
+
+Supply `unique_items` as counts of distinct item IDs per sampled class. An undrawn class may be omitted. Each count must fit both its class inventory and its observed draws. `repeat_draws` counts occurrences beyond the first for each item. `coverage_fraction` divides observed distinct items by the class inventory.
+
+For class probability `p`, inventory size `N` and total draws `D`, the expected number of distinct items is `N × (1 − (1 − p/N)^D)`. This assumes equal within-class weights and independent draws with replacement. Coverage is descriptive. The decision still uses total variation and impossible draws.
 
 ## Why SamplerQuotaLens?
 

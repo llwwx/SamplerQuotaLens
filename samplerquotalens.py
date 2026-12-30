@@ -1,4 +1,4 @@
-"""Local-first project analysis and CLI."""
+"""Diagnose unintended training sampling imbalance from observed class draws."""
 
 from __future__ import annotations
 
@@ -43,12 +43,43 @@ def _object(pairs):
     return result
 
 
+def _finite_float(value):
+    parsed = float(value)
+    if not math.isfinite(parsed):
+        raise ValueError(f"number out of range: {value}")
+    return parsed
+
+
 def _constant(value):
     raise ValueError(f"invalid JSON constant: {value}")
 
 
 PROJECT = "SamplerQuotaLens"
 TAGLINE = "Diagnose unintended training sampling imbalance from observed class draws."
+
+
+def _coverage(classes, distribution, draws, unique):
+    """Expected occupied items after independent draws with equal weights within class."""
+    if not isinstance(unique, dict) or unique.keys() - classes.keys():
+        raise ValueError("unique_items must map known class IDs to counts")
+    observed_total = 0
+    for row in distribution:
+        name = row["class"]
+        size = classes[name]["count"]
+        count = row["observed_draws"]
+        if count and name not in unique:
+            raise ValueError(f"unique_items missing sampled class: {name}")
+        observed = integer(unique.get(name, 0), int(count > 0), min(count, size))
+        per_item = row["expected_fraction"] / size
+        occupied = 1.0 if per_item == 1 else -math.expm1(draws * math.log1p(-per_item))
+        row.update(
+            expected_unique_items=float(format(size * occupied, ".14g")),
+            observed_unique_items=observed,
+            repeat_draws=count - observed,
+            coverage_fraction=observed / size,
+        )
+        observed_total += observed
+    return observed_total
 
 
 def analyze(data, base_dir):
@@ -102,7 +133,7 @@ def analyze(data, base_dir):
     sim_n = integer(data.get("simulate_draws", 0), 0, 100000)
     seed = integer(data.get("seed", 0), 0, 2**32 - 1)
     sim = Counter(random.Random(seed).choices(keys, weights=masses, k=sim_n)) if sim_n else {}
-    return report(
+    result = report(
         tv <= limit and not impossible,
         {
             "draws": draws,
@@ -117,6 +148,10 @@ def analyze(data, base_dir):
             "simulation_draws": sim_n,
         },
     )
+    if "unique_items" in data:
+        unique = _coverage(c, detail, draws, data["unique_items"])
+        result["summary"].update(unique_items=unique, repeat_draws=draws - unique)
+    return result
 
 
 def main(argv=None):
@@ -130,12 +165,13 @@ def main(argv=None):
             ns.input.read_text(encoding="utf-8"),
             object_pairs_hook=_object,
             parse_constant=_constant,
+            parse_float=_finite_float,
         )
         if not isinstance(data, dict):
             raise ValueError("input must be JSON object")
         result = analyze(data, ns.input.parent)
         rendered = json.dumps(result, ensure_ascii=True, allow_nan=False, indent=2)
-    except (ValueError, KeyError, TypeError, OverflowError, OSError) as exc:
+    except (ValueError, KeyError, TypeError, ArithmeticError, OSError, RecursionError) as exc:
         print(f"input error: {exc}", file=sys.stderr)
         return 2
     if ns.json:
