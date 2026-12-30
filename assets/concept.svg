@@ -9,7 +9,7 @@
 <text x="448" y="134" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="end">clean.json</text>
 <rect x="49" y="149" width="400" height="1" fill="#304363" rx="0" stroke="none"/>
 <text x="51" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">total_variation</text>
-<text x="449" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="14.4" font-weight="650" fill="#eff6ff" text-anchor="end">0.010000000000000009</text>
+<text x="449" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="14.4" font-weight="650" fill="#eff6ff" text-anchor="end">0.01</text>
 <rect x="52" y="191" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
 <rect x="52" y="191" width="8.8" height="4" fill="#6de6c4" rx="2" stroke="none"/>
 <text x="51" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">draws</text>
@@ -26,7 +26,7 @@
 <text x="909" y="134" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="end">flagged.json</text>
 <rect x="510" y="149" width="400" height="1" fill="#304363" rx="0" stroke="none"/>
 <text x="512" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">total_variation</text>
-<text x="910" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="15.1" font-weight="650" fill="#eff6ff" text-anchor="end">0.44999999999999996</text>
+<text x="910" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="15.1" font-weight="650" fill="#eff6ff" text-anchor="end">0.45</text>
 <rect x="513" y="191" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
 <rect x="513" y="191" width="396.0" height="4" fill="#ffbd7d" rx="2" stroke="none"/>
 <text x="512" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">draws</text>

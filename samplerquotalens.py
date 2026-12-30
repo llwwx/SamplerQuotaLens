@@ -6,6 +6,7 @@ import argparse
 import json
 import math
 import sys
+from fractions import Fraction
 from pathlib import Path
 
 __version__ = "0.1.0"
@@ -101,24 +102,27 @@ def analyze(data, base_dir):
     masses = []
     for k in keys:
         n = integer(c[k]["count"], 1, 10**12)
-        w = num(c[k]["weight"])
-        if not k or w < 0:
+        weight = c[k]["weight"]
+        if not k or num(weight) < 0:
             raise ValueError("invalid class")
-        masses.append(n * w)
+        # Preserve exact integers and the decimal representation of parsed weights.
+        masses.append(n * Fraction(str(weight)))
     total = sum(masses)
     counts = [integer(o.get(k, 0), 0, 10**12) for k in keys]
     draws = sum(counts)
-    if not math.isfinite(total) or total <= 0 or draws <= 0:
+    if not 0 < total <= sys.float_info.max or draws <= 0:
         raise ValueError("need finite positive mass and draws")
-    p = [m / total for m in masses]
+    # Put both distributions over the same denominator. Rounding each
+    # probability before subtracting can push an exact tie above max_tv.
+    distance = sum(abs(m * draws - n * total) for m, n in zip(masses, counts, strict=True))
+    tv = float(distance / (2 * total * draws))
     detail = []
-    tv = 0
     impossible = []
-    for k, pr, n in zip(keys, p, counts, strict=True):
+    for k, mass, n in zip(keys, masses, counts, strict=True):
+        pr = float(mass / total)
         e = draws * pr
         variance = draws * pr * (1 - pr)
-        tv += abs(pr - n / draws) / 2
-        if pr == 0 and n:
+        if not mass and n:
             impossible.append(k)
         detail.append(
             {
@@ -132,7 +136,10 @@ def analyze(data, base_dir):
         )
     sim_n = integer(data.get("simulate_draws", 0), 0, 100000)
     seed = integer(data.get("seed", 0), 0, 2**32 - 1)
-    sim = Counter(random.Random(seed).choices(keys, weights=masses, k=sim_n)) if sim_n else {}
+    sim = {}
+    if sim_n:
+        weights = [float(mass) for mass in masses]
+        sim = Counter(random.Random(seed).choices(keys, weights=weights, k=sim_n))
     result = report(
         tv <= limit and not impossible,
         {

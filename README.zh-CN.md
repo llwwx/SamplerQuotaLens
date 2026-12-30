@@ -64,6 +64,8 @@ samplerquotalens examples/flagged.json
 
 将每类的样本数乘以单样本权重，再归一化得到理论概率。用总变差衡量整体偏差，用标准化残差定位各类偏差。还可按同一概率分布运行带种子的参考模拟。
 
+总变差（TV）等于 `max_tv` 时允许通过。例如，理论比例为 `3:2`、实测抽中次数比例为 `4:1` 时，总变差恰好是 `1/5`。阈值设为 `0.2` 时通过，设为 `0.19999999999999998` 时触发复核。程序根据解析后权重的十进制表示构造分数，仅在报告和比较时将总变差转为浮点数。只要有零权重类别被抽中，就必须复核。
+
 ## 集成示例
 
 ### 只改一处，验证判定边界
@@ -90,7 +92,7 @@ print(report["summary"])
 {
   "draws": 52,
   "classes": 2,
-  "total_variation": 0.4807692307692307,
+  "total_variation": 0.4807692307692308,
   "impossible_classes": 0
 }
 ```
@@ -123,7 +125,7 @@ samplerquotalens examples/clean.json --json > report.json
 | --- | --- | --- |
 | `draws` | `100` | `100` |
 | `classes` | `2` | `2` |
-| `total_variation` | `0.010000000000000009` | `0.44999999999999996` |
+| `total_variation` | `0.01` | `0.45` |
 | `impossible_classes` | `0` | `0` |
 
 [clean.report.json](examples/clean.report.json) · [flagged.report.json](examples/flagged.report.json)

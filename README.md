@@ -62,7 +62,9 @@ samplerquotalens examples/flagged.json
 
 ## How it works
 
-Compute expected class mass under per-item weights, compare observed class draw frequencies with total variation and per-class standardized residuals. Optional seeded reference simulation for an exact categorical sampler.
+Multiply the item count by the per-item weight for each class. Compare the resulting distribution with the observed draw frequencies using total variation (TV). Standardized residuals locate class-level deviations. The optional simulation draws from this distribution with a fixed seed.
+
+The `max_tv` limit is inclusive. For example, expected counts in a `3:2` ratio and observed draws in a `4:1` ratio give TV `1/5`. A limit of `0.2` passes, while `0.19999999999999998` triggers review. The calculation uses fractions based on the decimal form of each parsed weight and converts TV to a float once for reporting and comparison. Drawing from a zero-weight class always triggers review.
 
 ## Integration
 
@@ -90,7 +92,7 @@ Expected summary
 {
   "draws": 52,
   "classes": 2,
-  "total_variation": 0.4807692307692307,
+  "total_variation": 0.4807692307692308,
   "impossible_classes": 0
 }
 ```
@@ -123,7 +125,7 @@ The report contains `schema_version`, a boolean `ok`, measures in `summary` and 
 | --- | --- | --- |
 | `draws` | `100` | `100` |
 | `classes` | `2` | `2` |
-| `total_variation` | `0.010000000000000009` | `0.44999999999999996` |
+| `total_variation` | `0.01` | `0.45` |
 | `impossible_classes` | `0` | `0` |
 
 [clean.report.json](examples/clean.report.json) · [flagged.report.json](examples/flagged.report.json)

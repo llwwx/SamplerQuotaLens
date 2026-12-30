@@ -21,7 +21,7 @@
 <rect x="600" y="82" width="305" height="1" fill="#304363" rx="0" stroke="none"/>
 <text x="602" y="115" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="19" font-weight="600" fill="#eff6ff" text-anchor="start">total_variation</text>
 <text x="603" y="163" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="600" fill="#6de6c4" text-anchor="start">通过</text>
-<text x="903" y="163" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="17.3" font-weight="650" fill="#eff6ff" text-anchor="end">0.010000000000000009</text>
+<text x="903" y="163" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="17.3" font-weight="650" fill="#eff6ff" text-anchor="end">0.01</text>
 <text x="603" y="213" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="600" fill="#ffbd7d" text-anchor="start">需复核</text>
-<text x="903" y="213" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18.3" font-weight="650" fill="#eff6ff" text-anchor="end">0.44999999999999996</text>
+<text x="903" y="213" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18.3" font-weight="650" fill="#eff6ff" text-anchor="end">0.45</text>
 </svg>
